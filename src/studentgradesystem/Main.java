@@ -13,15 +13,18 @@ public class Main {
             System.out.print("Enter Student Name: ");
             String name = input.nextLine();
 
-            System.out.print("Enter Marks: ");
+            System.out.print("Enter Marks (0-100): ");
             int marks = input.nextInt();
 
+            // Exception handling for invalid marks
             if (marks < 0 || marks > 100) {
-                throw new Exception("Invalid Marks");
+                throw new Exception("Invalid Marks! Please enter between 0 and 100.");
             }
 
+            // Creating Student object
             Student student = new Student(name, marks);
 
+            // Grade logic
             String grade;
 
             if (marks >= 80)
@@ -31,27 +34,27 @@ public class Main {
             else if (marks >= 60)
                 grade = "C";
             else
-                grade = "Fail";
+                grade = "F";
 
+            // Percentage calculation
             double percentage = (marks / 100.0) * 100;
 
-            System.out.println("\n----- Student Record -----");
-            System.out.println("Student: " + student.name);
+            // Output
+            System.out.println("\n===== Student Record =====");
+            System.out.println("Name: " + student.name);
             System.out.println("Marks: " + student.marks);
             System.out.println("Percentage: " + percentage + "%");
             System.out.println("Grade: " + grade);
 
+            // Pass/Fail status
             if (marks >= 50)
-                System.out.println("Status: Pass");
+                System.out.println("Status: PASS");
             else
-                System.out.println("Status: Fail");
+                System.out.println("Status: FAIL");
 
         } catch (Exception e) {
-
-            System.out.println(e.getMessage());
-
+            System.out.println("Error: " + e.getMessage());
         } finally {
-
             input.close();
         }
     }
